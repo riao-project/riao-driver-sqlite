@@ -11,19 +11,11 @@ import {
 } from '@riao/dbal';
 import { SqliteBuilder } from './sql-builder';
 import { SqliteQueryBuilder } from './query-builder';
+import { sqliteColumnTypes } from './column-types';
 
 export class SqliteDataDefinitionBuilder extends DataDefinitionBuilder {
 	protected queryBuilderType = SqliteQueryBuilder;
-
-	public constructor() {
-		super();
-
-		this.columnTypes = <any>{
-			...this.columnTypes,
-			INT: 'INTEGER',
-			BIGINT: 'INTEGER',
-		};
-	}
+	protected columnTypes = { ...sqliteColumnTypes };
 
 	public disableForeignKeyChecks(): this {
 		this.sql.append('PRAGMA foreign_keys = OFF');
