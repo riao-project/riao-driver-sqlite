@@ -1,6 +1,6 @@
 {
 	"name": "@riao/sqlite",
-	"version": "3.5.0",
+	"version": "4.0.0",
 	"description": "riao-driver-sqlite",
 	"private": "true",
 	"typescript-template": {
