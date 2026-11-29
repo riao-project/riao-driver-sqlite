@@ -7,8 +7,11 @@ import {
 } from '@riao/dbal';
 import { SqliteBuilder } from './sql-builder';
 import { DatabaseFunction } from '@riao/dbal/functions/function-token';
+import { sqliteColumnTypes } from './column-types';
 
 export class SqliteQueryBuilder extends DatabaseQueryBuilder {
+	protected columnTypes = { ...sqliteColumnTypes };
+
 	public constructor() {
 		super();
 	}
